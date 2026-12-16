@@ -165,52 +165,7 @@ npm test
 | `GET` | `/admin/all` | Admin | All orders |
 | `PATCH` | `/:id/return` | Admin | Mark order returned and restore stock |
 
-## Deployment (Atlas + Render + Vercel)
-
-### 1. MongoDB Atlas
-
-1. Create a free M0 cluster, add a DB user, and allow network access (`0.0.0.0/0` for Render Free).
-2. Copy the `mongodb+srv://...` URI (include a database name like `library_rental`).
-3. Seed once from your machine:
-
-```bash
-cd server
-MONGODB_URI="<your-atlas-uri>" USE_IN_MEMORY_DB=false npm run seed
-```
-
-### 2. Render (Backend)
-
-Create a **Web Service** from this repo:
-
-- **Root Directory:** `server`
-- **Build Command:** `npm install`
-- **Start Command:** `npm start`
-- **Env vars:** `NODE_ENV=production`, `USE_IN_MEMORY_DB=false`, `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`, `CLIENT_URL=https://<your-app>.vercel.app`, `RENTAL_FEE_PER_BOOK=4.00`, `RENTAL_DURATION_DAYS=14`
-
-> Render Free blocks outbound SMTP ports (`25`, `465`, `587`), sleeps after 15 min idle, and wipes local files on restart. Leave `SMTP_HOST` blank on Free (checkout still works) or switch to a paid instance / HTTPS email API if you need live emails. Book covers stay safe in Atlas GridFS.
-
-### 3. Vercel (Frontend)
-
-Add `client/vercel.json` and commit it so `/api/*` proxies to Render and SPA routes resolve cleanly:
-
-```json
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "https://<your-render-service>.onrender.com/api/:path*"
-    },
-    {
-      "source": "/(.*)",
-      "destination": "/index.html"
-    }
-  ]
-}
-```
-
-Import the repo in Vercel with **Framework Preset:** `Vite`, **Root Directory:** `client`, **Build Command:** `npm run build`, and **Output Directory:** `dist`.
-
+ 
 ## Author
 
 - GitHub: [@Inkithai](https://github.com/Inkithai)
