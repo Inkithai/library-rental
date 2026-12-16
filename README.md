@@ -99,10 +99,10 @@ Run in two terminals:
 
 ```bash
 # Terminal 1 — API (http://localhost:5000)
-npm run server
+npm run dev
 
 # Terminal 2 — Client (http://localhost:5173)
-npm run client
+npm run dev
 ```
 
 Vite proxies `/api/*` requests to `http://127.0.0.1:5000`.
