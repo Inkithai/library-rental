@@ -165,6 +165,21 @@ npm test
 | `GET` | `/admin/all` | Admin | All orders |
 | `PATCH` | `/:id/return` | Admin | Mark order returned and restore stock |
 
+## Deployment
+
+| Component | Platform | URL |
+|---|---|---|
+| Frontend | Vercel | https://library-rental-chi.vercel.app |
+| Backend API | Render | https://library-rental.onrender.com |
+| Database | MongoDB Atlas | Cloud Database |
+
+### Configuration
+- **Frontend:** Vite, `client/`, deployed on Vercel.
+- **Backend:** Node.js, `server/`, deployed on Render.
+- **Database:** MongoDB Atlas with GridFS for book cover storage.
+- **Environment variables:** Configured securely through Vercel and Render dashboards.
+
+**Note:** Render free instances may spin down after inactivity, resulting in slower initial requests.
  
 ## Author
 
